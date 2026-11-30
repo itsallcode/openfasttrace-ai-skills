@@ -27,7 +27,3 @@ Terms use the definitions from [User and System Requirements](../requirements/re
 ## Explicit Non-Goals
 
 * `<behavior or integration that is outside current scope>`
-
-## Open Issues
-
-* `<context contradiction, undocumented external interface, or unclear system boundary>`

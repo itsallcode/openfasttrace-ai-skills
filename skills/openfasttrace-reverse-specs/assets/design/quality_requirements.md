@@ -38,7 +38,3 @@ Runtime design requirements `dsn` should cover one scenario or constraint at a t
 ## Testability and Coverage
 
 `<Summarize coverage thresholds, test layers, integration test strategy, and areas that require manual verification.>`
-
-## Open Issues
-
-* `<quality-rule contradiction, missing gate, or unclear verification expectation>`

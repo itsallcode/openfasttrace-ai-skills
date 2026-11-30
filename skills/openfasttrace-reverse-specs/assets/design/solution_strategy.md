@@ -17,7 +17,3 @@ This chapter summarizes the main technical approach for realizing the system req
 ## Data and Control Flow Strategy
 
 `<Describe the dominant data flow, command flow, event flow, request flow, or processing pipeline.>`
-
-## Open Issues
-
-* `<strategy contradiction, unclear quality priority, or undocumented architectural tradeoff>`

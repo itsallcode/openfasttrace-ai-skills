@@ -93,22 +93,3 @@ Covers:
 - `req~<requirement-id>~1`
 
 Needs: dsn
-
-## Open Issues
-
-Record unresolved questions, contradictions, and weakly supported inferences. Do not remove an issue until the user has resolved it or a stronger source has been found.
-
-### `<Short Issue Title>`
-
-Source evidence:
-
-* `<source and location>`
-* `<conflicting source and location>`
-
-Issue:
-
-`<Describe the contradiction, missing intent, or uncertainty.>`
-
-Decision needed:
-
-`<Question for the user or future maintainer.>`

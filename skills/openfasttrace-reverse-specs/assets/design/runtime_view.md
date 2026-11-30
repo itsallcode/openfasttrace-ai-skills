@@ -19,7 +19,3 @@ Covers:
 - `scn~<scenario-id>~1`
 
 Needs: impl, utest
-
-## Open Issues
-
-* `<scenario without design coverage, code behavior without requirement, or runtime contradiction>`

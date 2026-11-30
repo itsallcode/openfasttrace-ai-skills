@@ -1,6 +1,6 @@
 ---
 name: openfasttrace-reverse-specs
-description: Reverse-engineer missing or incomplete OpenFastTrace system requirements and arc42-style design documentation from a project's user guide, existing documentation, tests, and code. Use when the agent must draft or repair `doc/requirements/requirements.md`, `doc/design/design.md`, and design chapters under `doc/design/`; infer features, requirements, scenarios, and design items; align design coverage with requirements; and report contradictions or open issues found during reverse engineering.
+description: Reverse-engineer missing or incomplete OpenFastTrace system requirements and arc42-style design documentation from a project's user guide, existing documentation, tests, and code. Use when the agent must draft or repair `doc/requirements/requirements.md`, `doc/design/design.md`, and design chapters under `doc/design/`; infer features, requirements, scenarios, and design items; align design coverage with requirements; and consolidate contradictions and open issues found during reverse engineering in one `OPEN_ISSUES.md` file at the project root.
 ---
 
 # OpenFastTrace Reverse Specs
@@ -12,6 +12,7 @@ Use the bundled templates when creating new documentation:
 - `assets/system_requirements_template.md`
 - `assets/design_index_template.md`
 - `assets/design/*.md`
+- `assets/open_issues_template.md`
 
 For OFT syntax and trace behavior, use the `openfasttrace-skill` if it is available in the session. If it is not present, download it from:
 
@@ -23,8 +24,8 @@ https://raw.githubusercontent.com/itsallcode/openfasttrace-ai-skills/refs/heads/
 - DO NOT change the documents from which you reverse engineer specification (user guide, README).
 - Preserve existing project specification documents unless the user explicitly asks to replace them. If a target file exists, patch it carefully or create a clearly named draft beside it.
 - Keep a source inventory while working. For every inferred requirement or design item, know whether it came from user guide, README, tests, source code, configuration, build files, issue text, or runtime behavior.
-- Prefer explicit evidence to speculation. Mark weakly supported conclusions in `Open Issues`.
-- Do not hide contradictions. Summarize them in the final answer and record them in the generated document's `Open Issues` section.
+- Prefer explicit evidence to speculation. Record weakly supported conclusions in `OPEN_ISSUES.md`.
+- Do not hide contradictions. Summarize them in the final answer and record them in `OPEN_ISSUES.md`.
 - Use stable OFT item IDs in lower-kebab-case unless the project already uses another convention.
 - Use revision `~1` for newly inferred items unless replacing an existing item with a semantically incompatible version.
 - Keep generated text in draft status when confidence is incomplete.
@@ -85,11 +86,34 @@ oft trace .
 
 Expected result: the full requirement network is covered across all project files.
 
+## Open Issues
+
+Record every unresolved issue in one file at the project root: `OPEN_ISSUES.md`. Start from `assets/open_issues_template.md`.
+
+That file is the only place open issues are recorded. Do not add an `Open Issues` section to `doc/requirements/requirements.md` or to any document under `doc/design/`.
+
+Rules:
+
+- Create `OPEN_ISSUES.md` only when at least one issue is unresolved. Never create an empty placeholder.
+- Delete the file when you resolve the last entry.
+- Number entries `OI-1`, `OI-2`, and so on. Keep the numbers stable while the reverse-engineering pass is in progress.
+- Name the affected specification items and their files in every entry. That reference is how a reader gets from a draft item to its open question.
+- Keep affected items in draft status. Do not reference `OPEN_ISSUES.md` from requirement or design text.
+
+Minimize the number of entries:
+
+- Record only issues that block a traceable draft or materially weaken it. Leave out trivia, style questions, and speculation you can settle by reading further.
+- One entry per decision, not per symptom. Merge duplicates and issues with the same root cause.
+- Where the evidence supports a reasonable default, use it in the draft and state the assumption there. Record an issue only if the assumption could change what you wrote.
+- Resolve entries at each [Decision Checkpoint](#decision-checkpoints) and delete them from the file. Do not carry an issue you already answered.
+
+Do not add OpenFastTrace markers to `OPEN_ISSUES.md`. The file is informative only and stays out of the trace.
+
 ## Decision Checkpoints
 
 Use decision checkpoints to resolve open issues without derailing the reverse-engineering pass.
 
-At the end of Step 1 and Step 2, summarize unresolved issues as a numbered list of concrete questions. For each question, include the conflicting or missing evidence, the decision needed, and a recommended default when the evidence supports one. If the user answers, update the document and remove resolved issues. If the user cannot answer or does not answer yet, keep the issue in `Open Issues` and keep the affected items in draft status.
+At the end of Step 1 and Step 2, summarize unresolved issues as a numbered list of concrete questions. For each question, include the conflicting or missing evidence, the decision needed, and a recommended default when the evidence supports one. If the user answers, update the document and remove resolved issues. If the user cannot answer or does not answer yet, keep the entry in `OPEN_ISSUES.md` and keep the affected items in draft status.
 
 Ask earlier only when a contradiction blocks writing a traceable draft.
 
@@ -119,7 +143,7 @@ Build the document in this order:
    - `req` items cover `feat` and need `scn`.
    - `scn` items cover `req` and need `dsn`.
 7. Fill gaps from tests and code only after user-guide-derived intent is represented.
-8. Record uncertain inferences, missing intent, duplicate behavior, and contradictions in `Open Issues`.
+8. Record uncertain inferences, missing intent, duplicate behavior, and contradictions in `OPEN_ISSUES.md` at the project root, following [Open Issues](#open-issues). Do not create the file when you have nothing to record.
 9. Run a [Decision Checkpoint](#decision-checkpoints) for open issues that affect system requirements.
 10. Run the [System Requirements Only](#system-requirements-only) trace. Verify the trace is clean for the included artifact types.
 11. After drafting system requirements, stop for user review unless the user explicitly requested a complete requirements-and-design reverse-engineering pass in one turn. **Ask the user to remove the draft marker from requirements they reviewed and approved.**
@@ -148,7 +172,6 @@ Build the document in this order:
    - Quality requirements
    - Risks and technical debt
    - Glossary
-   - Open issues
 
 3. Separate structure from behavior:
    - Put static decomposition, components, responsibilities, interfaces, and dependencies in the building block view.
@@ -164,7 +187,7 @@ Build the document in this order:
 
    This skips the redundant `dsn` item and forwards the scenario's required design coverage to implementation and integration-test evidence. Choose the target artifact types that the scenario actually needs downstream.
 6. If the documents contain information about intentional technical constraints, document them as `constr` in section `Architecture constraints`. Each `constr` item needs `dsn` coverage, and at least one `dsn` item must cover it. For example the project documentation states that only builds for x86 are supplied. Try not to infer constraints from the code, because they might not be intentional.
-7. Record contradictions under `Open Issues`, especially when:
+7. Record contradictions in `OPEN_ISSUES.md`, especially when:
 
    - a scenario from system requirements is not implemented by the observed design,
    - code implements behavior with no requirement,
@@ -197,7 +220,7 @@ Do not change code logic. In this step, only add OFT coverage markers as comment
    - SQL: `-- [itest->dsn~drop-database-objects~1]`
 
 3. Place each marker directly above the smallest stable code element that implements or verifies the design item: method, function, class, test method, test class, build block, or configuration entry. Prefer narrow locations over file-level markers.
-4. Do not add marker types that are not listed in the `dsn` item's `Needs`. If the observed project lacks the requested implementation or test evidence, do not invent coverage. Record the missing coverage in the design document's `Open Issues` section.
+4. Do not add marker types that are not listed in the `dsn` item's `Needs`. If the observed project lacks the requested implementation or test evidence, do not invent coverage. Record the missing coverage as an entry in `OPEN_ISSUES.md`.
 5. Run the [Full Project Coverage](#full-project-coverage) trace. Verify the trace is clean.
 
 ## Reverse-Engineering Checklist
@@ -218,7 +241,8 @@ For each feature area, collect:
 When reporting back to the user:
 
 - summarize created or changed files,
-- list contradictions and open issues first if any exist,
+- list contradictions and open issues first if any exist, citing their `OI-N` entries in `OPEN_ISSUES.md`,
+- say whether you created `OPEN_ISSUES.md` or omitted it because no issue was unresolved,
 - state which evidence sources were used,
 - state whether the next step is user review or design extraction,
 - mention if OFT tracing was not run.

@@ -27,7 +27,3 @@ Covers:
 - `scn~<scenario-id>~1`
 
 Needs: impl
-
-## Open Issues
-
-* `<missing component responsibility, unclear dependency direction, or mismatch between code and requirements>`

@@ -25,7 +25,3 @@ node "<Host>" {
 ## Deployment Strategy
 
 `<Describe installation, startup, configuration, updates, local/remote execution, network use, and operational assumptions.>`
-
-## Open Issues
-
-* `<deployment contradiction, undocumented runtime dependency, or unclear operational boundary>`

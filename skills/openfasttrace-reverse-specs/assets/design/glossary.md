@@ -7,7 +7,3 @@ General project terms are defined in [User and System Requirements](../requireme
 ## `<Term>`
 
 `<Definition>`
-
-## Open Issues
-
-* `<unclear term, duplicate term, or terminology contradiction>`
