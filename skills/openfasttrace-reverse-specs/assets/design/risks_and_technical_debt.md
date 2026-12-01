@@ -9,7 +9,3 @@ This chapter documents known architectural risks, limitations, and technical deb
 ## Technical Debt
 
 * `<debt item, affected area, consequence, and possible resolution>`
-
-## Open Issues
-
-* `<risk contradiction, missing mitigation, or unresolved debt question>`

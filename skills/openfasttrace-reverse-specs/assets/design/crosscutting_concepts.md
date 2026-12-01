@@ -21,7 +21,3 @@ This chapter captures concepts that affect multiple parts of the architecture.
 ## Security and Privacy
 
 `<Describe authentication, authorization, secret handling, input validation, sandboxing, data retention, and external communication.>`
-
-## Open Issues
-
-* `<crosscutting contradiction, missing policy, or unclear responsibility>`

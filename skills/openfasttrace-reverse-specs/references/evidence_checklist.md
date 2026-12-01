@@ -42,7 +42,7 @@ Search for:
 
 ## Contradiction Patterns
 
-Record an open issue when:
+Record an open issue in `OPEN_ISSUES.md` when:
 
 * documentation describes behavior that tests or code do not implement
 * tests assert behavior not mentioned in user-facing documentation

@@ -32,7 +32,3 @@ Covers:
 Needs: impl
 
 Tags: `<tag>`
-
-## Open Issues
-
-* `<decision contradiction, undocumented tradeoff, or missing decision>`

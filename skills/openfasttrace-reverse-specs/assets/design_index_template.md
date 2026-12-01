@@ -55,7 +55,3 @@ See [Risks and Technical Debt](risks_and_technical_debt.md).
 ### Glossary
 
 See [Glossary](glossary.md).
-
-### Open Issues
-
-See [Open Issues](open_issues.md).

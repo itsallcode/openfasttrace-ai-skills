@@ -39,7 +39,3 @@ Needs: dsn
 ## Assumptions
 
 * `<assumption inferred from code or documentation>`
-
-## Open Issues
-
-* `<constraint contradiction or unresolved assumption>`
