@@ -65,7 +65,7 @@ The following requirements refine the product features into user-visible behavio
 
 `<Requirement stated from the user's perspective. Avoid implementation structure unless it is visible or contractually relevant.>`
 
-<!-- Include Rationale only when the requirement description alone does not make the purpose obvious. State why stakeholders need it: the intended outcome, business or user value, risk avoided, constraint addressed, or the consequence of not meeting it. Do not put reverse-engineering provenance here (source files, tests, implementation details, confidence). -->
+<Include Rationale only when the requirement description alone does not make the purpose obvious. State why stakeholders need it: the intended outcome, business or user value, risk avoided, constraint addressed, or the consequence of not meeting it. Do not put reverse-engineering provenance here (source files, tests, implementation details, confidence).>
 
 Rationale:
 
