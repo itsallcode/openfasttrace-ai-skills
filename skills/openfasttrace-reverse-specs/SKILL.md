@@ -131,7 +131,6 @@ When you add a `Rationale` field to a requirement:
 
 - Explain why stakeholders need the requirement: the intended outcome, business or user value, risk avoided, or constraint being addressed. Include the consequence of not meeting it when that sharpens the purpose.
 - Write the rationale to help implementers choose a targeted solution by understanding the purpose behind the requirement, not just the behavior it asks for.
-- Keep reverse-engineering provenance out of `Rationale`. Do not put source files, tests, implementation details, or confidence assessments there. Record evidence sources and confidence in the Evidence Base section and `OPEN_ISSUES.md`.
 - Omit `Rationale` when the purpose is already clear from the requirement description. Do not add one that only restates the requirement; it is noise.
 
 ## Step 1: Draft System Requirements
