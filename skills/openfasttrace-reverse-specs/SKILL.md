@@ -127,6 +127,12 @@ Apply these rules to requirements and design documentation:
 - Make requirements increasingly atomic below the feature level: each refinement should be narrower and more precise than the item above it.
 - Make every requirement testable or otherwise objectively verifiable.
 
+When you add a `Rationale` field to a requirement:
+
+- Explain why stakeholders need the requirement: the intended outcome, business or user value, risk avoided, or constraint being addressed. Include the consequence of not meeting it when that sharpens the purpose.
+- Write the rationale to help implementers choose a targeted solution by understanding the purpose behind the requirement, not just the behavior it asks for.
+- Omit `Rationale` when the purpose is already clear from the requirement description. Do not add one that only restates the requirement; it is noise.
+
 ## Step 1: Draft System Requirements
 
 Create or update the user and system requirements index at `doc/requirements/requirements.md` using `assets/system_requirements_template.md`.
